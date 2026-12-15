@@ -1,6 +1,6 @@
 # Immutable artifacts https://github.com/dabr-ca/pleroma-otp/releases
-pleroma_tarball_url: "https://github.com/dabr-ca/pleroma-otp/releases/download/pleroma-otp-v2.10.2-arm64-run-27526120059-attempt-1/pleroma-otp-v2.10.2-arm64.tar.gz"
-pleroma_tarball_checksum: "sha256:258e5d3df9411264abb6428e75bef1b2179cd8cb0f69cb616d13617864de7fad"
+pleroma_tarball_url: "https://github.com/dabr-ca/pleroma-otp/releases/download/pleroma-otp-v2.12.0-arm64-run-49673715184-attempt-1/pleroma-otp-v2.12.0-arm64.tar.gz"
+pleroma_tarball_checksum: "sha256:7e2c71cb1cbe769f4971d9a5033d4bfa82f10c894ce8206168594bb5ca0573dc"
 
 pleroma_home: /opt/pleroma
 pleroma_data: /var/lib/pleroma
