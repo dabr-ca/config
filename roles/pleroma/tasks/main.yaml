@@ -46,14 +46,31 @@
     mode: 0644
     checksum: "{{ pleroma_tarball_checksum }}"
 
-- name: extract Pleroma release
-  unarchive:
-    src: /opt/pleroma.tgz
-    dest: "{{ pleroma_home }}"
-    remote_src: true
-    creates: "{{ pleroma_home }}/OTP_VERSION"
-    owner: pleroma
-    group: pleroma
+- name: check installed Pleroma release checksum
+  copy: &pleroma_release_marker
+    content: "{{ pleroma_tarball_checksum }}\n"
+    dest: "{{ pleroma_home }}/.release-checksum"
+    mode: '0644'
+  check_mode: true
+  register: pleroma_release_check
+
+- name: install Pleroma release
+  when: pleroma_release_check is changed
+  block:
+    - name: clear previous Pleroma release checksum before extraction
+      file:
+        path: "{{ pleroma_home }}/.release-checksum"
+        state: absent
+
+    - name: extract Pleroma release
+      become_user: pleroma
+      command:
+        cmd: tar --extract --gzip --file=/opt/pleroma.tgz --no-same-owner
+        chdir: "{{ pleroma_home }}"
+      changed_when: true
+
+    - name: record installed Pleroma release checksum
+      copy: *pleroma_release_marker
 
 - name: creat dirs
   file:
